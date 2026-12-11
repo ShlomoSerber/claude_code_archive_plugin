@@ -1,6 +1,6 @@
 # Architecture and Code Standards
 
-Companion to `docs/SPEC.md` (the product spec). This document defines the functionalities the implementation needs, and the researched gold-standard practice for each. Sources were surveyed 2026-08-31; decisions here are settled unless the decision log says otherwise.
+Companion to `docs/SPEC.md` (the product spec). This document defines the functionalities the implementation needs, and the researched gold-standard practice for each. Sources were surveyed 2026-08-31. The choices here are settled; changing one means rewriting its section to the new state.
 
 ## Runtime and hard constraints
 
@@ -107,7 +107,7 @@ child.unref();
 - Migrations: ordered SQL list applied under one `BEGIN IMMEDIATE` against `PRAGMA user_version`. Both hook and worker run the migrator idempotently at startup. No scattered `CREATE TABLE IF NOT EXISTS`.
 - Drive copy of the catalog: `sqlite.backup()` (or `VACUUM INTO`) — **never** `fs.copyFile` of a live WAL database (documented corruption class).
 - Extraction (title, verbatim user prompts, dates, branch, files touched) parses transcript JSONL defensively and fails soft; archived bytes are always verbatim regardless (SPEC invariant #2).
-- Search: plain tables + LIKE; no FTS5 (see SPEC decision log).
+- Search: plain tables + LIKE; no FTS5 (SPEC section 4).
 
 ## 9. Restore
 
@@ -159,7 +159,7 @@ strategy:
 - Steps: typecheck, lint, test on all OSes; bundle-drift gate on ubuntu.
 - `defaults.run.shell: bash` across the matrix; paths built with `node:path`; dynamic `import()` of absolute paths through `pathToFileURL`.
 
-## Decision table
+## Technology choices
 
 | Area | Pick | Rejected | Why |
 |---|---|---|---|
