@@ -2,21 +2,13 @@
 
 A cross-platform (macOS / Windows / Linux) Claude Code plugin that continuously archives every Claude Code session to Google Drive and treats the local disk as a cache of recent sessions. Full history stays searchable in natural language, restorable, and safe against disk loss.
 
-## Current state
+## Read before changing anything
 
-Implemented and running in production on this machine since 2026-09-01. Version
-0.1.3. The full cycle is proven against real data: sessions back up on close,
-hash-verify on Drive, get reaped locally after the retention window, and restore
-byte-for-byte.
+1. `docs/SPEC.md`: the product specification. It encodes decisions already made with the user, including the invariants and the decision log.
+2. `docs/ARCHITECTURE.md`: the technical architecture and the code-quality standards.
+3. `docs/STATUS.md`: what is done and what is open.
 
-- `docs/SPEC.md` — the definitive product specification; it encodes decisions already made with the user.
-- `docs/ARCHITECTURE.md` — technical architecture and code-quality standards for the implementation.
-- `src/` — the implementation, laid out as `docs/ARCHITECTURE.md` describes. `dist/` holds the committed esbuild bundles; CI fails if they drift from `src/`.
-
-The two documents are imported below and load with every session:
-
-@docs/SPEC.md
-@docs/ARCHITECTURE.md
+`src/` holds the implementation, laid out as `docs/ARCHITECTURE.md` describes. `dist/` holds the committed esbuild bundles; CI fails if they drift from `src/`.
 
 ## Rules
 
